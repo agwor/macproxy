@@ -10,11 +10,11 @@
 A macOS menu bar app: only the apps you pick go through the tunnel, the rest of your Mac stays direct.</p>
 
 <p align="center">
-  <a href="https://github.com/agwor/macproxy/releases/download/v11.0.29-763/MacProxy-11.0.29-763-macos-arm64.dmg"><b>Download MacProxy 11.0.29</b></a> (DMG, 26.8 MB) ·
+  <a href="https://github.com/agwor/macproxy/releases/download/v11.0.30-765/MacProxy-11.0.30-765-macos-arm64.dmg"><b>Download MacProxy 11.0.30</b></a> (DMG, 26.8 MB) ·
   <a href="https://github.com/agwor/macproxy/releases">All releases</a> ·
   <a href="https://agwor.github.io/macproxy/">Website</a>
   <br>
-  <sub>Apple Silicon only · macOS 14 or later · build 763, December 14, 2026 · the app's interface is in Russian for now</sub>
+  <sub>Apple Silicon only · macOS 14 or later · build 765, December 14, 2026 · the app's interface is in Russian for now</sub>
 </p>
 
 <p align="center">
@@ -126,11 +126,11 @@ There is no Dock icon: MacProxy lives in the menu bar.
 Compare the checksum of the downloaded image with this one (it is also in the `SHA256SUMS` file of every release):
 
 ```sh
-shasum -a 256 ~/Downloads/MacProxy-11.0.29-763-macos-arm64.dmg
+shasum -a 256 ~/Downloads/MacProxy-11.0.30-765-macos-arm64.dmg
 ```
 
 ```
-2e017e97da3a868db33b6b533d1f36b4b2d85f82ad5af2cf0f539c3c9553100d  MacProxy-11.0.29-763-macos-arm64.dmg
+f61c07a73b0be19bd72f1c10e84c2a7776ca53330878745b886c49b3e7445b5e  MacProxy-11.0.30-765-macos-arm64.dmg
 ```
 
 ## Updates
@@ -201,13 +201,24 @@ you tick Claude Code, Codex CLI or Terminal, and the uninstaller removes those c
 <summary><b>How does MacProxy work with Antigravity?</b></summary>
 
 You can launch the standalone macOS apps from the Apps section — Antigravity (called Antigravity App by Google) and Antigravity IDE.
-The VS Code extension and a separately launched `agy` are unsupported. At launch, MacProxy configures a proxy for the app window
+The VS Code extension is unsupported. At launch, MacProxy configures a proxy for the app window
 and child processes and restricts Chromium’s direct DNS lookups for that launch.
+
+After upgrading from 11.0.29, reopen the editor through MacProxy. The window and helpers that respect HTTP and gRPC proxy
+settings use a dedicated local port. MacProxy checks that the tunnel core accepted the connection before forwarding any data.
+It closes these connections if connectivity is lost or you switch to Direct. There is no system-wide filter.
+Processes that ignore proxy settings can still reach the network on their own.
+
+For the standalone `agy` CLI, wait for Connected and run
+`/Applications/MacProxy.app/Contents/MacOS/macproxyctl antigravity run` with your usual `agy` arguments.
+Install the CLI separately. For this launch, macOS restricts outbound connections from the process and its children
+to the local MacProxy gateway and control socket. Tools that open their own connections may stop working.
+If the system sandbox is unavailable, the command will not start. Launching `agy` normally applies no such restrictions.
 
 Settings → Network → Check Antigravity requests («Проверять запросы Antigravity») is off by default. Turning it on adds a global
 `PreInvocation` hook to `~/.gemini/config/hooks.json` for all projects and the CLI. Before each model call, the command asks Antigravity
 to stop the call if the tunnel is off, the app was launched without the expected proxy settings, a direct connection is detected, or the
-check cannot be completed. CLI calls outside those apps are stopped when the hook is active. Antigravity may ignore errors or timeouts
+check cannot be completed. For standalone CLI use, the hook requires `macproxyctl antigravity run`. Antigravity may ignore errors or timeouts
 in the hook itself. [Google’s hook documentation](https://antigravity.google/docs/hooks/)
 
 Antigravity App 2.39+ also supports [`UserPromptSubmit`](https://antigravity.google/docs/build-plugins/) to check a message
@@ -215,7 +226,8 @@ before it enters the queue. With MacProxy in Applications, run
 `agy plugin install /Applications/MacProxy.app/Contents/Resources/Antigravity`. Disable `macproxy-pre-submit` in Antigravity
 before removing MacProxy. The MacProxy toggle controls only the global check.
 
-MacProxy checks a snapshot of open connections. It may miss system DNS queries and short-lived connections.
+MacProxy also checks the editor and its helpers in the background. If it detects a direct connection or a DNS request,
+the enabled hook rejects further calls until the editor is restarted. System DNS and short-lived connections may go unnoticed.
 The check cannot guarantee anonymity. MacProxy does not read prompt text or Antigravity keys.
 The model still receives any request sent to it. To opt out of usage data collection, turn off Account → Enable Telemetry
 in [Antigravity settings](https://antigravity.google/docs/settings/).

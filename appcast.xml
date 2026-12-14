@@ -6,6 +6,29 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>MacProxy</title>
         <item>
+            <title>11.0.30</title>
+            <pubDate>Mon, 14 Dec 2026 22:48:38 +0300</pubDate>
+            <sparkle:version>765</sparkle:version>
+            <sparkle:shortVersionString>11.0.30</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Antigravity и Antigravity IDE
+
+После обновления сохраните работу и заново откройте редактор через «Программы» в MacProxy. У окна и помощников, которые учитывают прокси, теперь отдельный локальный порт. MacProxy проверяет, что соединение приняло ядро туннеля. При потере туннеля или переходе в режим «Напрямую» эти соединения закрываются.
+
+В «Настройки → Сеть» можно включить «Проверять запросы Antigravity». Если MacProxy заметил прямое соединение или обращение к DNS, проверка будет отклонять новые запросы до перезапуска редактора. Проверка действует во всех проектах.
+
+### Отдельная команда agy
+
+Дождитесь «Подключено». Если agy установлен отдельно, запустите в Терминале `/Applications/MacProxy.app/Contents/MacOS/macproxyctl antigravity run` с обычными аргументами agy. Для этого запуска macOS ограничивает исходящие соединения процесса и его потомков. Инструменты с собственными сетевыми подключениями могут перестать работать.
+
+### Ограничения
+
+Системного фильтра нет. Программы, игнорирующие прокси, могут выйти в сеть напрямую. Системный DNS и короткие соединения могут остаться незамеченными. При сбое самого обработчика Antigravity может продолжить работу.
+]]></description>
+            <enclosure url="https://github.com/agwor/macproxy/releases/download/v11.0.30-765/MacProxy-11.0.30-765-macos-arm64.zip" length="26615025" type="application/octet-stream" sparkle:edSignature="JQ3WILmASCsaweyReV5KBjcplTyGQ0DpCAjRehiUR1o06iTzR4tWtRAhQg9Z6rSW0JdToWwe8r/K/9guLBifBg=="/>
+        </item>
+        <item>
             <title>11.0.29</title>
             <pubDate>Mon, 14 Dec 2026 21:21:53 +0300</pubDate>
             <sparkle:version>763</sparkle:version>
@@ -608,6 +631,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: ZdmBo85nih1eEcIbcc0YR+qODn+mgyODj+JMaXWqeVNKBTKhpBfsuX8ZtKXxBXps4fOoMVO0z40bFdrQgQ0tBg==
-length: 68004
+edSignature: j7QFHcMVfKBbfj1Ul2jmIdg/tvKHr0FczicwsFxfCGiqyeg7F1h0YMefmwafMXr6SAu/SmVDjgGW0ETwWdQOCg==
+length: 70793
 -->
