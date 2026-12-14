@@ -6,6 +6,26 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>MacProxy</title>
         <item>
+            <title>11.0.29</title>
+            <pubDate>Mon, 14 Dec 2026 21:21:53 +0300</pubDate>
+            <sparkle:version>763</sparkle:version>
+            <sparkle:shortVersionString>11.0.29</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Antigravity для Mac
+
+- Открывайте Antigravity и Antigravity IDE из «Программ». MacProxy задаёт прокси для окна и его помощников, не меняя DNS всего Мака.
+- В «Настройки → Сеть» можно включить проверку перед каждым вызовом модели. Она попросит Antigravity остановить запрос, если туннель отключён, запуск выполнен без нужных настроек или обнаружено прямое соединение.
+- Проверка действует во всех проектах и затрагивает командную строку. Отдельно запущенный CLI проверку не пройдёт. В Antigravity App 2.39 и новее доступен дополнительный плагин для проверки до постановки сообщения в очередь.
+- Проверка видит открытые соединения в момент запроса. Она не гарантирует анонимности. При сбое самой проверки Antigravity может продолжить работу.
+
+### Claude Code
+
+- При запуске через функцию MacProxy в Терминале прежний адрес прокси в переменной нижнего регистра больше не подменяет выбранный порт. Откройте новую вкладку Терминала после обновления.
+]]></description>
+            <enclosure url="https://github.com/agwor/macproxy/releases/download/v11.0.29-763/MacProxy-11.0.29-763-macos-arm64.zip" length="26567856" type="application/octet-stream" sparkle:edSignature="+incSRzU/UUlTvPDQp8wQ2JZu19xl3dh//Aqq5DL4xCm3ONZpmteeXsBJcZlQW4WdKNxEJKlbJ9e7ZSeM/d3Aw=="/>
+        </item>
+        <item>
             <title>11.0.28</title>
             <pubDate>Wed, 25 Nov 2026 17:43:14 +0300</pubDate>
             <sparkle:version>761</sparkle:version>
@@ -588,6 +608,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: z59xgSTPrF8IUjXYuQLxCYDaCLRiRYVxr7ATKpQMIbES612itmoCEWPPtewSgaEC663/rxdVIdD3q9FtgipZCQ==
-length: 65594
+edSignature: ZdmBo85nih1eEcIbcc0YR+qODn+mgyODj+JMaXWqeVNKBTKhpBfsuX8ZtKXxBXps4fOoMVO0z40bFdrQgQ0tBg==
+length: 68004
 -->
