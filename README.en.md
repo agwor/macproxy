@@ -10,11 +10,11 @@
 A macOS menu bar app: only the apps you pick go through the tunnel, the rest of your Mac stays direct.</p>
 
 <p align="center">
-  <a href="https://github.com/agwor/macproxy/releases/download/v11.0.28-761/MacProxy-11.0.28-761-macos-arm64.dmg"><b>Download MacProxy 11.0.28</b></a> (DMG, 26.7 MB) ·
+  <a href="https://github.com/agwor/macproxy/releases/download/v11.0.29-763/MacProxy-11.0.29-763-macos-arm64.dmg"><b>Download MacProxy 11.0.29</b></a> (DMG, 26.8 MB) ·
   <a href="https://github.com/agwor/macproxy/releases">All releases</a> ·
   <a href="https://agwor.github.io/macproxy/">Website</a>
   <br>
-  <sub>Apple Silicon only · macOS 14 or later · build 761, November 25, 2026 · the app's interface is in Russian for now</sub>
+  <sub>Apple Silicon only · macOS 14 or later · build 763, December 14, 2026 · the app's interface is in Russian for now</sub>
 </p>
 
 <p align="center">
@@ -48,7 +48,7 @@ A macOS menu bar app: only the apps you pick go through the tunnel, the rest of 
 - **Subscriptions and servers.** Subscription links, `vless://`, `vmess://`, `trojan://`, `ss://`, your own SOCKS5 and HTTP(S) proxies,
   QR codes. “Fastest” picks a server for you; latency is shown for each.
 - **Checks.** A step-by-step connection check, the exit country and a services check (Claude, the Anthropic API, ChatGPT, GitHub).
-- **Nothing leaks when the tunnel is off.** By default apps started through MacProxy stay offline instead of going direct.
+- **When the tunnel is off.** By default, MacProxy’s local proxy stops forwarding traffic.
 
 <p align="center">
   <picture>
@@ -126,11 +126,11 @@ There is no Dock icon: MacProxy lives in the menu bar.
 Compare the checksum of the downloaded image with this one (it is also in the `SHA256SUMS` file of every release):
 
 ```sh
-shasum -a 256 ~/Downloads/MacProxy-11.0.28-761-macos-arm64.dmg
+shasum -a 256 ~/Downloads/MacProxy-11.0.29-763-macos-arm64.dmg
 ```
 
 ```
-ec91c33a6ef150348b4ed917848fa6fd5d8d278f49d0625c986619eea103037b  MacProxy-11.0.28-761-macos-arm64.dmg
+2e017e97da3a868db33b6b533d1f36b4b2d85f82ad5af2cf0f539c3c9553100d  MacProxy-11.0.29-763-macos-arm64.dmg
 ```
 
 ## Updates
@@ -195,6 +195,30 @@ HTTP and HTTPS proxies. Hysteria, TUIC, WireGuard and Clash or sing-box subscrip
 
 No. MacProxy does not turn on a system proxy and does not change routes or DNS. Shell files and `~/.claude/settings.json` change only if
 you tick Claude Code, Codex CLI or Terminal, and the uninstaller removes those changes.
+</details>
+
+<details>
+<summary><b>How does MacProxy work with Antigravity?</b></summary>
+
+You can launch the standalone macOS apps from the Apps section — Antigravity (called Antigravity App by Google) and Antigravity IDE.
+The VS Code extension and a separately launched `agy` are unsupported. At launch, MacProxy configures a proxy for the app window
+and child processes and restricts Chromium’s direct DNS lookups for that launch.
+
+Settings → Network → Check Antigravity requests («Проверять запросы Antigravity») is off by default. Turning it on adds a global
+`PreInvocation` hook to `~/.gemini/config/hooks.json` for all projects and the CLI. Before each model call, the command asks Antigravity
+to stop the call if the tunnel is off, the app was launched without the expected proxy settings, a direct connection is detected, or the
+check cannot be completed. CLI calls outside those apps are stopped when the hook is active. Antigravity may ignore errors or timeouts
+in the hook itself. [Google’s hook documentation](https://antigravity.google/docs/hooks/)
+
+Antigravity App 2.39+ also supports [`UserPromptSubmit`](https://antigravity.google/docs/build-plugins/) to check a message
+before it enters the queue. With MacProxy in Applications, run
+`agy plugin install /Applications/MacProxy.app/Contents/Resources/Antigravity`. Disable `macproxy-pre-submit` in Antigravity
+before removing MacProxy. The MacProxy toggle controls only the global check.
+
+MacProxy checks a snapshot of open connections. It may miss system DNS queries and short-lived connections.
+The check cannot guarantee anonymity. MacProxy does not read prompt text or Antigravity keys.
+The model still receives any request sent to it. To opt out of usage data collection, turn off Account → Enable Telemetry
+in [Antigravity settings](https://antigravity.google/docs/settings/).
 </details>
 
 <details>

@@ -10,11 +10,11 @@
 Приложение в строке меню macOS: через туннель идут только выбранные программы, остальной Мак — напрямую.</p>
 
 <p align="center">
-  <a href="https://github.com/agwor/macproxy/releases/download/v11.0.28-761/MacProxy-11.0.28-761-macos-arm64.dmg"><b>Скачать MacProxy 11.0.28</b></a> (DMG, 26,7 МБ) ·
+  <a href="https://github.com/agwor/macproxy/releases/download/v11.0.29-763/MacProxy-11.0.29-763-macos-arm64.dmg"><b>Скачать MacProxy 11.0.29</b></a> (DMG, 26,8 МБ) ·
   <a href="https://github.com/agwor/macproxy/releases">Все выпуски</a> ·
   <a href="https://agwor.github.io/macproxy/">Сайт</a>
   <br>
-  <sub>Только Apple Silicon · macOS 14 или новее · сборка 761, 25 ноября 2026</sub>
+  <sub>Только Apple Silicon · macOS 14 или новее · сборка 763, 14 декабря 2026</sub>
 </p>
 
 <p align="center">
@@ -48,7 +48,7 @@
 - **Подписки и серверы.** Ссылки подписок, `vless://`, `vmess://`, `trojan://`, `ss://`, свои прокси SOCKS5 и HTTP(S), QR-коды.
   «Самый быстрый» выберет сервер сам; у каждого видна задержка.
 - **Проверки.** Пошаговая проверка подключения, страна выхода и проверка сервисов (Claude, API Anthropic, ChatGPT, GitHub).
-- **Туннель выключен — ничего не утекает.** По умолчанию программы, запущенные через MacProxy, остаются без сети, а не идут напрямую.
+- **Когда туннель выключен.** По умолчанию локальный прокси MacProxy не пропускает трафик.
 
 <p align="center">
   <picture>
@@ -126,11 +126,11 @@ xattr -dr com.apple.quarantine /Applications/MacProxy.app
 Сравните контрольную сумму скачанного образа с этой (она же — в файле `SHA256SUMS` каждого выпуска):
 
 ```sh
-shasum -a 256 ~/Downloads/MacProxy-11.0.28-761-macos-arm64.dmg
+shasum -a 256 ~/Downloads/MacProxy-11.0.29-763-macos-arm64.dmg
 ```
 
 ```
-ec91c33a6ef150348b4ed917848fa6fd5d8d278f49d0625c986619eea103037b  MacProxy-11.0.28-761-macos-arm64.dmg
+2e017e97da3a868db33b6b533d1f36b4b2d85f82ad5af2cf0f539c3c9553100d  MacProxy-11.0.29-763-macos-arm64.dmg
 ```
 
 ## Обновления
@@ -195,6 +195,30 @@ MacProxy сам проверяет обновления и показывает 
 
 Нет. Системный прокси MacProxy не включает, маршруты и DNS не меняет. Файлы оболочки и `~/.claude/settings.json` меняются, только если вы
 отметите Claude Code, Codex CLI или Терминал, а удаление убирает эти правки.
+</details>
+
+<details>
+<summary><b>Как MacProxy работает с Antigravity?</b></summary>
+
+Из раздела «Программы» можно запустить отдельные приложения для macOS — Antigravity (у Google — Antigravity App) и Antigravity IDE.
+Расширение VS Code и отдельно запущенный `agy` не поддерживаются. При запуске MacProxy задаёт прокси для окна и дочерних процессов
+и ограничивает прямые DNS-запросы в Chromium на уровне приложения.
+
+Опция «Настройки → Сеть → Проверять запросы Antigravity» по умолчанию выключена. Если включить проверку, MacProxy добавит глобальный хук
+`PreInvocation` в `~/.gemini/config/hooks.json` для всех проектов и CLI. Перед каждым вызовом модели команда просит Antigravity
+остановить вызов, если туннель выключен, приложение запущено без нужных настроек прокси, замечено прямое соединение или проверка
+невозможна. Вызовы из CLI вне этих приложений останавливаются, если хук действует. Ошибку или тайм-аут самого хука Antigravity
+может проигнорировать. [Документация Google о хуках](https://antigravity.google/docs/hooks/)
+
+В Antigravity App 2.39+ можно дополнительно проверять сообщение ещё до постановки в очередь через
+[`UserPromptSubmit`](https://antigravity.google/docs/build-plugins/). Если MacProxy установлен в «Программы», выполните
+`agy plugin install /Applications/MacProxy.app/Contents/Resources/Antigravity`. Перед удалением MacProxy отключите
+плагин `macproxy-pre-submit` в Antigravity. Переключатель MacProxy управляет только глобальной проверкой.
+
+MacProxy видит открытые соединения в момент проверки. Системный DNS и отдельные короткие обращения могут остаться незамеченными.
+Проверка не гарантирует анонимности. MacProxy не читает текст запросов и ключи Antigravity.
+Отправленный запрос получает модель. Сбор данных об использовании можно отключить в
+[настройках Antigravity](https://antigravity.google/docs/settings/) через Account → Enable Telemetry.
 </details>
 
 <details>
