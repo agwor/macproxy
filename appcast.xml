@@ -6,6 +6,31 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>MacProxy</title>
         <item>
+            <title>11.0.31</title>
+            <pubDate>Tue, 15 Dec 2026 21:42:32 +0300</pubDate>
+            <sparkle:version>767</sparkle:version>
+            <sparkle:shortVersionString>11.0.31</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Antigravity и Antigravity IDE
+
+Сохраните работу и откройте редактор через «Программы» в MacProxy. Для редактора и его дочерних процессов macOS ограничивает выход в сеть. Соединения идут через шлюз MacProxy. При потере туннеля шлюз их закрывает.
+
+При подключении через HTTP CONNECT имя сайта передаётся прокси. Прямые DNS-запросы из изолированных процессов блокируются. Сетевые настройки остальных программ на Маке не меняются.
+
+При запуске из Finder или Dock ограничение не действует. После перезапуска MacProxy заново откройте редактор через «Программы». Вход, расширения и команды встроенного терминала могут работать с ограничениями. Изоляцию проверили на локальном стенде. Проверка с настоящим редактором ещё предстоит.
+
+### Обновления MacProxy
+
+«Проверить сейчас» и фоновая проверка теперь находят последний совместимый выпуск, даже если предыдущая версия ещё ждёт вашего решения. Перед установкой MacProxy перепроверит предложение, если с момента проверки прошла минута.
+
+### Настройки
+
+Если в файле настроек повреждено значение автоподключения, изменение другого параметра больше не перезапишет этот файл.
+]]></description>
+            <enclosure url="https://github.com/agwor/macproxy/releases/download/v11.0.31-767/MacProxy-11.0.31-767-macos-arm64.zip" length="26646507" type="application/octet-stream" sparkle:edSignature="tRDhmzGDR8gHaK1vw9r8E2TG9uD5zj2OXT0dEbTuExH2rzQM9AOKwl7gv5KM4cq+6m+Hwez+OrGQ8UGa2lnGBA=="/>
+        </item>
+        <item>
             <title>11.0.30</title>
             <pubDate>Mon, 14 Dec 2026 22:48:38 +0300</pubDate>
             <sparkle:version>765</sparkle:version>
@@ -631,6 +656,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: j7QFHcMVfKBbfj1Ul2jmIdg/tvKHr0FczicwsFxfCGiqyeg7F1h0YMefmwafMXr6SAu/SmVDjgGW0ETwWdQOCg==
-length: 70793
+edSignature: Oa2/+FDCz6aXvbV02qdW51fb+MqQLlBDhLkeMdGBFUnbzLUa1ZiIh5/XkM+51I4b0wwh7EcAca8MTtlKua2tDw==
+length: 73537
 -->
