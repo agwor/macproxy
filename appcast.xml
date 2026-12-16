@@ -6,6 +6,29 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>MacProxy</title>
         <item>
+            <title>11.0.32</title>
+            <pubDate>Wed, 16 Dec 2026 14:05:33 +0300</pubDate>
+            <sparkle:version>771</sparkle:version>
+            <sparkle:shortVersionString>11.0.32</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Панель
+
+Ширина панели уменьшилась с 300 до 292 пунктов. Боковые поля стали меньше на 4 пункта с каждой стороны. Под строкой подписки осталось 8 пунктов вместо 12. Для названий, статусов и кнопок осталось столько же места. Размер глобуса не изменился.
+
+### Antigravity и Antigravity IDE
+
+Когда несколько программ одновременно используют туннель, MacProxy повторно проверяет соединение редактора, если Xray ещё не успел показать его в списке. Данные уходят только после подтверждения соединения.
+
+MacProxy сохраняет порты, которые вы выбрали вручную в прежних версиях. Если редактору нужен уже занятый порт, MacProxy объяснит, что изменить. Остальные программы продолжат работать.
+
+### Перезапуск после сбоя
+
+После обновления MacProxy система иногда блокирует запуск помощника «Перезапускать после сбоя». Если MacProxy аварийно закроется и не откроется сам, откройте его вручную. Автозапуск при входе работает отдельно.
+]]></description>
+            <enclosure url="https://github.com/agwor/macproxy/releases/download/v11.0.32-771/MacProxy-11.0.32-771-macos-arm64.zip" length="26647915" type="application/octet-stream" sparkle:edSignature="N0LXXFEz93aXSgRCOV67D/IJ64m4pLcuqMFYyf80zzdN6nY7qDWIKkjdtQzjk3jMjVQgCCMBpj6Uz4qyECB1DQ=="/>
+        </item>
+        <item>
             <title>11.0.31</title>
             <pubDate>Tue, 15 Dec 2026 21:42:32 +0300</pubDate>
             <sparkle:version>767</sparkle:version>
@@ -656,6 +679,6 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: Oa2/+FDCz6aXvbV02qdW51fb+MqQLlBDhLkeMdGBFUnbzLUa1ZiIh5/XkM+51I4b0wwh7EcAca8MTtlKua2tDw==
-length: 73537
+edSignature: b8fOYKt9WRqdmmJb8HxDwkbgM5zStkaB+kBJGYsihnMpJEbzrirxYWmSrZu0slwUR72bOiy6y1cGSMHePDSpDQ==
+length: 75926
 -->
