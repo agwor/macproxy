@@ -10,11 +10,11 @@
 Приложение в строке меню macOS: через туннель идут только выбранные программы, остальной Мак — напрямую.</p>
 
 <p align="center">
-  <a href="https://github.com/agwor/macproxy/releases/download/v11.0.31-767/MacProxy-11.0.31-767-macos-arm64.dmg"><b>Скачать MacProxy 11.0.31</b></a> (DMG, 26,9 МБ) ·
+  <a href="https://github.com/agwor/macproxy/releases/download/v11.0.32-771/MacProxy-11.0.32-771-macos-arm64.dmg"><b>Скачать MacProxy 11.0.32</b></a> (DMG, 26,9 МБ) ·
   <a href="https://github.com/agwor/macproxy/releases">Все выпуски</a> ·
   <a href="https://agwor.github.io/macproxy/">Сайт</a>
   <br>
-  <sub>Только Apple Silicon · macOS 14 или новее · сборка 767, 15 декабря 2026</sub>
+  <sub>Только Apple Silicon · macOS 14 или новее · сборка 771, 16 декабря 2026</sub>
 </p>
 
 <p align="center">
@@ -126,11 +126,11 @@ xattr -dr com.apple.quarantine /Applications/MacProxy.app
 Сравните контрольную сумму скачанного образа с этой (она же — в файле `SHA256SUMS` каждого выпуска):
 
 ```sh
-shasum -a 256 ~/Downloads/MacProxy-11.0.31-767-macos-arm64.dmg
+shasum -a 256 ~/Downloads/MacProxy-11.0.32-771-macos-arm64.dmg
 ```
 
 ```
-af71fa75d30c33d7aeaa622dca47aef665b30b249b7723da4025276c68ab1f71  MacProxy-11.0.31-767-macos-arm64.dmg
+7e886d179406cb70187fdcf794d455658b3ca0c5657e22536543b629116c7499  MacProxy-11.0.32-771-macos-arm64.dmg
 ```
 
 ## Обновления
