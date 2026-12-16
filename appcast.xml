@@ -6,6 +6,25 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>MacProxy</title>
         <item>
+            <title>11.0.33</title>
+            <pubDate>Wed, 16 Dec 2026 19:53:22 +0300</pubDate>
+            <sparkle:version>774</sparkle:version>
+            <sparkle:shortVersionString>11.0.33</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Панель
+
+На Главной выровняли отступы над сообщениями и под ними. Когда вы закрываете сообщение об обновлении, список программ поднимается к строке сервера.
+
+Между статусом последней программы и разделителем подписки стало больше места. Ширина панели, размер глобуса и нижнее поле под подпиской остались прежними.
+
+### Перезапуск после сбоя
+
+После обновления macOS иногда блокирует помощника «Перезапускать после сбоя». Если после сбоя MacProxy не откроется сам, запустите его вручную. Автозапуск при входе работает отдельно.
+]]></description>
+            <enclosure url="https://github.com/agwor/macproxy/releases/download/v11.0.33-774/MacProxy-11.0.33-774-macos-arm64.zip" length="26647741" type="application/octet-stream" sparkle:edSignature="z3pb7xXzXhkf1fPAwfQUiHtX22gU7sb/VwWXZTXkkVgTk+WjY+BfPkcLW2dUujDGlk0Yk9Oh1auVq8rtK6i+AQ=="/>
+        </item>
+        <item>
             <title>11.0.32</title>
             <pubDate>Wed, 16 Dec 2026 14:05:33 +0300</pubDate>
             <sparkle:version>771</sparkle:version>
@@ -679,6 +698,6 @@ MacProxy сохраняет порты, которые вы выбрали вр�
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: b8fOYKt9WRqdmmJb8HxDwkbgM5zStkaB+kBJGYsihnMpJEbzrirxYWmSrZu0slwUR72bOiy6y1cGSMHePDSpDQ==
-length: 75926
+edSignature: TaX6Gqp/6cOhOLaWV5gN9ADjyR/QV0mX+1PK5VxTs+tTVuly7CxyIOv7pFFVV0MuBpA5mW9WKU+/n/zxyX6lDQ==
+length: 77665
 -->
