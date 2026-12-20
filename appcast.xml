@@ -6,6 +6,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>MacProxy</title>
         <item>
+            <title>11.0.34</title>
+            <pubDate>Sun, 20 Dec 2026 21:15:57 +0300</pubDate>
+            <sparkle:version>777</sparkle:version>
+            <sparkle:shortVersionString>11.0.34</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Компактная панель
+
+- Ширину панели уменьшили с 292 до 280 пт. Кнопка с глобусом осталась прежнего размера.
+- На Главной выровняли флаг, значки программ и сообщение об обновлении. У строки подписки сверху и снизу теперь одинаковые отступы.
+- В строке программы помещаются и подпись «без прокси», и кнопка «Перезапустить». В «Избранном» оставили больше места для длинных названий городов.
+]]></description>
+            <enclosure url="https://github.com/agwor/macproxy/releases/download/v11.0.34-777/MacProxy-11.0.34-777-macos-arm64.zip" length="26649074" type="application/octet-stream" sparkle:edSignature="5UrUCA+nZzJyClJ99CDO8zKNw7MlN7G4HdWVWkVvqeO4kbHO3gEeASU4u++/HBxHR4FX+tED9IbefHY0sZHQDA=="/>
+        </item>
+        <item>
             <title>11.0.33</title>
             <pubDate>Wed, 16 Dec 2026 19:53:22 +0300</pubDate>
             <sparkle:version>774</sparkle:version>
@@ -698,6 +713,6 @@ MacProxy сохраняет порты, которые вы выбрали вр�
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: TaX6Gqp/6cOhOLaWV5gN9ADjyR/QV0mX+1PK5VxTs+tTVuly7CxyIOv7pFFVV0MuBpA5mW9WKU+/n/zxyX6lDQ==
-length: 77665
+edSignature: k+sHZZKzYT3J0xy7NTUY/HCnWTC456MiGtIgLRhuK8j0gXNqha6e0RzM/EhmaMzFrWs10u2UCsErFhfZlsL1CA==
+length: 79153
 -->
