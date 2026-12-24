@@ -6,6 +6,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>MacProxy</title>
         <item>
+            <title>11.0.36</title>
+            <pubDate>Thu, 24 Dec 2026 12:30:28 +0300</pubDate>
+            <sparkle:version>783</sparkle:version>
+            <sparkle:shortVersionString>11.0.36</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Исправили обновление до Xray 26.12.22
+
+- MacProxy теперь передаёт настройки в формате, который принимает новое ядро. Заново добавлять подписку не нужно.
+- Если обновление ядра остановилось из-за старого формата, нажмите «Обновить» в разделе «Обновления». MacProxy проверит основное и запасное подключения и переключит ядро после успешной проверки, когда туннель простаивает.
+- При ошибке номер текущей версии Xray теперь показывается один раз.
+]]></description>
+            <enclosure url="https://github.com/agwor/macproxy/releases/download/v11.0.36-783/MacProxy-11.0.36-783-macos-arm64.zip" length="26654854" type="application/octet-stream" sparkle:edSignature="EMJqtIKfYbtFpSKvNxeJ3KTBpDV1IqyETX50wHG03Z78t6DpU4M+AFMaJI7mz8zb4WPDjO55Z97xJ/XzYsYqDg=="/>
+        </item>
+        <item>
             <title>11.0.35</title>
             <pubDate>Mon, 21 Dec 2026 22:31:42 +0300</pubDate>
             <sparkle:version>780</sparkle:version>
@@ -728,6 +743,6 @@ MacProxy сохраняет порты, которые вы выбрали вр�
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: nNgqKec1LRl6lVHmIPnZ1MKFLbIEgH0mHI2XmSBJb4dc1J9BSt2I2L1r/SFEwO6mNWGVRsZRHfqjg23PCjIZAw==
-length: 80692
+edSignature: qsORBtj5dgftnaXBErKFcikKIl+VvYx+S1Mwwxg4HiFyYnjcUf1+DMeEF0EVgcmjEkTZzyUGvaxvoJI9Cl/MBw==
+length: 82265
 -->
