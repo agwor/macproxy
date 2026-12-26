@@ -6,6 +6,21 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>MacProxy</title>
         <item>
+            <title>11.0.37</title>
+            <pubDate>Sat, 26 Dec 2026 22:13:39 +0300</pubDate>
+            <sparkle:version>786</sparkle:version>
+            <sparkle:shortVersionString>11.0.37</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[### Обновление Xray без закрытия программ
+
+- По кнопке «Обновить» MacProxy запускает новое ядро рядом с прежним. После успешной проверки новые подключения переходят на него. Открытые соединения продолжает обслуживать прежнее ядро.
+- Если в MacProxy 11.0.36 вы уже нажали «Обновить» и видите «Ждём простоя», запрос сохранён. MacProxy подхватит проверенное ядро автоматически. Заново скачивать его или закрывать программы не нужно.
+- Пока переключение невозможно, на панели появится «Ждём безопасного переключения». Когда новая версия заработает, MacProxy покажет её номер и ещё 10 минут будет проверять связь.
+]]></description>
+            <enclosure url="https://github.com/agwor/macproxy/releases/download/v11.0.37-786/MacProxy-11.0.37-786-macos-arm64.zip" length="26684562" type="application/octet-stream" sparkle:edSignature="PgNyl45LomI1H70oqreOSFWMYlzneaS+c7UD90eEfccgjgBXEZGkHHS5ItDjqcUxt0Mw1WksvIr89dP7isR4CA=="/>
+        </item>
+        <item>
             <title>11.0.36</title>
             <pubDate>Thu, 24 Dec 2026 12:30:28 +0300</pubDate>
             <sparkle:version>783</sparkle:version>
@@ -743,6 +758,6 @@ MacProxy сохраняет порты, которые вы выбрали вр�
     </channel>
 </rss>
 <!-- sparkle-signatures:
-edSignature: qsORBtj5dgftnaXBErKFcikKIl+VvYx+S1Mwwxg4HiFyYnjcUf1+DMeEF0EVgcmjEkTZzyUGvaxvoJI9Cl/MBw==
-length: 82265
+edSignature: ch2TkN0wH0Y61pGTkjKIHYMSzfyeU21NdbtyXz/orFpl+wLgjE2YP/2t4HIfoUt5Wakt3gW+qt94K1cfEDWLCA==
+length: 84122
 -->

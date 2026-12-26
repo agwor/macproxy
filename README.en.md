@@ -10,11 +10,11 @@
 A macOS menu bar app: only the apps you pick go through the tunnel, the rest of your Mac stays direct.</p>
 
 <p align="center">
-  <a href="https://github.com/agwor/macproxy/releases/download/v11.0.36-783/MacProxy-11.0.36-783-macos-arm64.dmg"><b>Download MacProxy 11.0.36</b></a> (DMG, 26.9 MB) ·
+  <a href="https://github.com/agwor/macproxy/releases/download/v11.0.37-786/MacProxy-11.0.37-786-macos-arm64.dmg"><b>Download MacProxy 11.0.37</b></a> (DMG, 26.9 MB) ·
   <a href="https://github.com/agwor/macproxy/releases">All releases</a> ·
   <a href="https://agwor.github.io/macproxy/">Website</a>
   <br>
-  <sub>Apple Silicon only · macOS 14 or later · build 783, December 24, 2026 · the app's interface is in Russian for now</sub>
+  <sub>Apple Silicon only · macOS 14 or later · build 786, December 26, 2026 · the app's interface is in Russian for now</sub>
 </p>
 
 <p align="center">
@@ -126,11 +126,11 @@ There is no Dock icon: MacProxy lives in the menu bar.
 Compare the checksum of the downloaded image with this one (it is also in the `SHA256SUMS` file of every release):
 
 ```sh
-shasum -a 256 ~/Downloads/MacProxy-11.0.36-783-macos-arm64.dmg
+shasum -a 256 ~/Downloads/MacProxy-11.0.37-786-macos-arm64.dmg
 ```
 
 ```
-32bd063dafba1ac59e9c67d3d31aae85cc792a36ad0ff216d8e43d11177db187  MacProxy-11.0.36-783-macos-arm64.dmg
+2415528c0010934a429bc2a65724b9d12629d1faac27a72f4e3b75d08733a598  MacProxy-11.0.37-786-macos-arm64.dmg
 ```
 
 ## Updates
